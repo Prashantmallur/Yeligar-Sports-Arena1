@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12271B">
+<title>Yeligar Sports Arena — Dharwad</title>
+<meta name="description" content="Yeligar Sports Arena, Dharwad. Football turf, cricket, pickleball, badminton, table tennis, pool and cafe. Open 6 AM – 12 AM.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch-dark:#0E2117;
+    --pitch:#173C25;
+    --pitch-line:#2F6B3C;
+    --amber:#F2A93B;
+    --amber-dark:#C97F1B;
+    --cream:#F6F3EA;
+    --muted:#A9BDAE;
+    --card:#15291D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--pitch-dark);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    line-height:1.05;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--amber); font-weight:600; margin-bottom:10px;
+  }
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(14,33,23,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 24px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:36px; height:36px; border-radius:8px; background:var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton',sans-serif; color:var(--pitch-dark); font-size:18px;
+  }
+  .brand-name{font-family:'Anton',sans-serif; font-size:18px; letter-spacing:1px;}
+  .nav-links{display:flex; gap:26px; font-size:14px; color:var(--muted);}
+  .nav-links a:hover{color:var(--cream);}
+  .call-btn{
+    background:var(--amber); color:var(--pitch-dark); font-weight:700;
+    padding:9px 18px; border-radius:6px; font-size:14px;
+  }
+  .menu-toggle{display:none; font-size:22px; background:none; border:none; color:var(--cream); cursor:pointer;}
+
+  /* Hero */
+  .hero{
+    position:relative; padding:90px 24px 60px; overflow:hidden;
+    background:
+      repeating-linear-gradient(115deg, transparent 0 90px, rgba(242,169,59,0.05) 90px 92px),
+      radial-gradient(ellipse at top right, var(--pitch) 0%, var(--pitch-dark) 65%);
+  }
+  .hero-inner{max-width:1100px; margin:0 auto; position:relative; z-index:2;}
+  .rating-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--card); border:1px solid rgba(255,255,255,0.1);
+    padding:8px 14px; border-radius:999px; font-size:13px; margin-bottom:22px;
+  }
+  .rating-pill b{color:var(--amber);}
+  .hero h1{font-size:clamp(40px,8vw,84px); color:var(--cream); margin-bottom:14px;}
+  .hero h1 span{color:var(--amber);}
+  .hero p{font-size:18px; color:var(--muted); max-width:520px; margin-bottom:30px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-primary{background:var(--amber); color:var(--pitch-dark); font-weight:700; padding:14px 26px; border-radius:6px;}
+  .btn-ghost{border:1px solid rgba(255,255,255,0.25); padding:14px 26px; border-radius:6px; font-weight:600;}
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* scoreboard strip */
+  .scoreboard{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    margin-top:56px; border:1px solid rgba(255,255,255,0.1); border-radius:10px; overflow:hidden;
+  }
+  .score-cell{padding:18px 12px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); background:var(--card);}
+  .score-cell:last-child{border-right:none;}
+  .score-cell .num{font-family:'Anton',sans-serif; font-size:26px; color:var(--amber);}
+  .score-cell .lbl{font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin-top:4px;}
+
+  /* Sections */
+  section{padding:70px 0;}
+  .section-head{margin-bottom:36px; max-width:560px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);}
+
+  /* Facilities */
+  .facility-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .facility-card{
+    background:var(--card); border:1px solid rgba(255,255,255,0.08); border-radius:12px;
+    padding:22px; transition:border-color .2s, transform .2s;
+  }
+  .facility-card:hover{border-color:var(--amber); transform:translateY(-3px);}
+  .facility-card .ic{
+    width:42px; height:42px; border-radius:8px; background:rgba(242,169,59,0.12);
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+    color:var(--amber); font-size:20px; font-weight:700;
+  }
+  .facility-card h3{font-size:17px; margin-bottom:6px; color:var(--cream);}
+  .facility-card p{font-size:14px; color:var(--muted);}
+
+  /* Gallery */
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+  .gallery-grid div{
+    aspect-ratio:1; background:var(--card); border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:13px; text-align:center; padding:10px;
+  }
+
+  /* Reviews */
+  .review-strip{
+    background:var(--pitch); border-radius:14px; padding:36px; display:flex; gap:40px; flex-wrap:wrap; align-items:center;
+  }
+  .review-score{text-align:center;}
+  .review-score .big{font-family:'Anton',sans-serif; font-size:56px; color:var(--amber);}
+  .review-quote{flex:1; min-width:260px; font-size:16px; color:var(--cream); font-style:italic; border-left:2px solid var(--amber); padding-left:20px;}
+  .review-quote span{display:block; margin-top:10px; font-size:13px; color:var(--muted); font-style:normal;}
+
+  /* Location */
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start;}
+  .info-row{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08);}
+  .info-row .k{width:34px; color:var(--amber); font-weight:700;}
+  .info-row .v b{display:block; color:var(--cream); margin-bottom:2px;}
+  .info-row .v span{color:var(--muted); font-size:14px;}
+  .map-box{
+    background:var(--card); border:1px solid rgba(255,255,255,0.08); border-radius:12px;
+    height:100%; min-height:260px; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:14px; text-align:center; padding:20px;
+  }
+
+  /* Contact / footer */
+  .contact-box{
+    background:var(--card); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:36px;
+    display:grid; grid-template-columns:1fr 1fr; gap:30px;
+  }
+  .contact-box h2{font-size:26px; margin-bottom:10px;}
+  .contact-box p{color:var(--muted); margin-bottom:22px; font-size:14px;}
+  .contact-btns{display:flex; flex-direction:column; gap:10px;}
+  .contact-btns a{
+    display:flex; align-items:center; gap:10px; padding:13px 16px;
+    border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:14px; font-weight:600;
+  }
+  .contact-btns a:hover{border-color:var(--amber); color:var(--amber);}
+  form{display:flex; flex-direction:column; gap:10px;}
+  input,textarea{
+    background:var(--pitch-dark); border:1px solid rgba(255,255,255,0.15); border-radius:8px;
+    padding:12px 14px; color:var(--cream); font-family:inherit; font-size:14px;
+  }
+  input:focus,textarea:focus{outline:none; border-color:var(--amber);}
+  textarea{resize:vertical; min-height:80px;}
+  form button{
+    background:var(--amber); color:var(--pitch-dark); font-weight:700; border:none;
+    padding:13px; border-radius:8px; font-size:14px; cursor:pointer; margin-top:4px;
+  }
+
+  footer{padding:28px 24px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid rgba(255,255,255,0.08);}
+
+  /* Sticky mobile call bar */
+  .sticky-bar{
+    display:none; position:fixed; bottom:0; left:0; right:0; z-index:60;
+    background:var(--card); border-top:1px solid rgba(255,255,255,0.1);
+    padding:10px 16px; gap:10px;
+  }
+  .sticky-bar a{
+    flex:1; text-align:center; padding:12px; border-radius:8px; font-weight:700; font-size:14px;
+  }
+  .sticky-bar .call{background:var(--amber); color:var(--pitch-dark);}
+  .sticky-bar .wa{background:#1F5C39; color:var(--cream);}
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .facility-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .scoreboard{grid-template-columns:repeat(2,1fr);}
+    .loc-grid{grid-template-columns:1fr;}
+    .contact-box{grid-template-columns:1fr;}
+    .sticky-bar{display:flex;}
+    body{padding-bottom:66px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand">
+      <div class="brand-mark">Y</div>
+      <div class="brand-name">YELIGAR</div>
+    </div>
+    <div class="nav-links">
+      <a href="#facilities">Facilities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#location">Location</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="call-btn" href="tel:+918310747101">Call now</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="rating-pill">★ <b>4.9</b> · 108 Google reviews · Open now</div>
+    <h1>Dharwad's home<br>of <span>match day.</span></h1>
+    <p>Football turf, cricket, pickleball, badminton, table tennis and pool — all under one roof at Tapovan Nagar, Dharwad.</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="tel:+918310747101">Book your slot</a>
+      <a class="btn-ghost" href="#facilities">See facilities</a>
+    </div>
+    <div class="scoreboard">
+      <div class="score-cell"><div class="num">8</div><div class="lbl">Sports</div></div>
+      <div class="score-cell"><div class="num">6AM–12AM</div><div class="lbl">Daily</div></div>
+      <div class="score-cell"><div class="num">4.9★</div><div class="lbl">108 reviews</div></div>
+      <div class="score-cell"><div class="num">₹1000+</div><div class="lbl">Onwards</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="facilities">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What's on the turf</p>
+      <h2>Facilities</h2>
+    </div>
+    <div class="facility-grid">
+      <div class="facility-card"><div class="ic">F</div><h3>Football turf</h3><p>Full-size synthetic turf for practice, friendlies and tournaments.</p></div>
+      <div class="facility-card"><div class="ic">C</div><h3>Cricket / box cricket</h3><p>Nets and enclosed turf, ₹1,000 onwards per hour.</p></div>
+      <div class="facility-card"><div class="ic">P</div><h3>Pickleball</h3><p>2 dedicated pickleball courts, paddles available on site.</p></div>
+      <div class="facility-card"><div class="ic">B</div><h3>Badminton</h3><p>Indoor badminton courts, equipment on rent.</p></div>
+      <div class="facility-card"><div class="ic">T</div><h3>Table tennis</h3><p>8 table tennis tables for casual and competitive play.</p></div>
+      <div class="facility-card"><div class="ic">S</div><h3>Swimming pool</h3><p>Open lap sessions for members and walk-ins.</p></div>
+      <div class="facility-card"><div class="ic">✕</div><h3>Pool tables</h3><p>2 pool tables in the lounge area.</p></div>
+      <div class="facility-card"><div class="ic">☕</div><h3>Cafe</h3><p>Snacks and refreshments after your game.</p></div>
+      <div class="facility-card"><div class="ic">🚗</div><h3>Facilities</h3><p>Changing rooms and ample parking on premises.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">On site</p>
+      <h2>Gallery</h2>
+    </div>
+    <div class="gallery-grid">
+      <div>Football turf photo</div>
+      <div>Cricket turf photo</div>
+      <div>Pickleball court photo</div>
+      <div>Table tennis photo</div>
+      <div>Swimming pool photo</div>
+      <div>Pool table lounge photo</div>
+      <div>Cafe photo</div>
+      <div>Arena entrance photo</div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Word on the street</p>
+      <h2>Reviews</h2>
+    </div>
+    <div class="review-strip">
+      <div class="review-score">
+        <div class="big">4.9</div>
+        <div style="color:var(--muted); font-size:13px;">108 Google reviews</div>
+      </div>
+      <div class="review-quote">
+        Visitors highlight well-maintained facilities, equipment available on the spot, and a healthy, fun atmosphere with polite, supportive staff.
+        <span>— summarized from Google reviews</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Find us</p>
+      <h2>Location and hours</h2>
+    </div>
+    <div class="loc-grid">
+      <div>
+        <div class="info-row"><div class="k">◎</div><div class="v"><b>Address</b><span>Tapovan Nagar Rd, Tapovan Nagar, Kelgeri, Karnataka 580003 (inside Tapovana Ashram)</span></div></div>
+        <div class="info-row"><div class="k">⏱</div><div class="v"><b>Hours</b><span>Open daily, 6:00 AM – 12:00 AM</span></div></div>
+        <div class="info-row"><div class="k">☎</div><div class="v"><b>Phone</b><span>083107 47101</span></div></div>
+        <div class="info-row"><div class="k">✉</div><div class="v"><b>Email</b><span>yeligarsportsarena@gmail.com</span></div></div>
+      </div>
+      <div class="map-box" style="padding:0; overflow:hidden;">
+        <iframe
+          src="https://www.google.com/maps?q=Yeligar+Sports+Arena,+Tapovan+Nagar+Rd,+Tapovan+Nagar,+Kelgeri,+Karnataka+580003&output=embed"
+          width="100%" height="100%" style="border:0; min-height:260px;" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Yeligar Sports Arena location map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Fastest way to book a slot is a call or WhatsApp — our team confirms availability in minutes.</p>
+        <div class="contact-btns">
+          <a href="tel:+918310747101">☎ Call 083107 47101</a>
+          <a href="https://wa.me/918310747101" target="_blank" rel="noopener">💬 WhatsApp us</a>
+          <a href="mailto:yeligarsportsarena@gmail.com">✉ yeligarsportsarena@gmail.com</a>
+          <a href="https://instagram.com/yeligarsportsarena" target="_blank" rel="noopener">📷 @yeligarsportsarena</a>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Thanks — we will get back to you shortly.');">
+        <input type="text" placeholder="Your name" required>
+        <input type="tel" placeholder="Phone number" required>
+        <textarea placeholder="Which sport, and preferred time?"></textarea>
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Yeligar Sports Arena, Dharwad. All rights reserved.
+</footer>
+
+<div class="sticky-bar">
+  <a class="call" href="tel:+918310747101">Call now</a>
+  <a class="wa" href="https://wa.me/918310747101" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
